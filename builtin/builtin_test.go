@@ -530,7 +530,9 @@ func TestBuiltin_memory_limits(t *testing.T) {
 	tests := []struct {
 		input string
 	}{
-		{`repeat("\xc4<\xc4\xc4\xc4",10009999990)`},
+		// Above the repeat fast-path limit (1e6) and inside int32, so the
+		// literal parses on GOARCH=386 and still trips the memory budget.
+		{`repeat("\xc4<\xc4\xc4\xc4",1000001)`},
 	}
 
 	for _, test := range tests {

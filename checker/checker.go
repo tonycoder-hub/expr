@@ -454,7 +454,7 @@ func (v *Checker) binaryNode(node *ast.BinaryNode) Nature {
 
 	case "%":
 		if l.IsInteger && r.IsInteger {
-			return v.config.NtCache.FromType(intType)
+			return l.PromoteNumericNature(&v.config.NtCache, r)
 		}
 		if l.MaybeCompatible(&v.config.NtCache, r, IntegerCheck) {
 			return v.config.NtCache.FromType(intType)

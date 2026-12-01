@@ -813,7 +813,7 @@ func TestExpr(t *testing.T) {
 		},
 		{
 			`Int32 + Int64`,
-			0,
+			int64(0),
 		},
 		{
 			`Float64 + 0`,
@@ -1377,7 +1377,7 @@ func TestExpr(t *testing.T) {
 		},
 		{
 			`bitushr(-100, 5)`,
-			576460752303423484,
+			int((^uint(0) - 99) >> 5),
 		},
 		{
 			`"hello"[1:3]`,

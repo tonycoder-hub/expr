@@ -71,7 +71,18 @@ func cases(op string, xs ...[]string) string {
 		echo(`case %v:`, a)
 		echo(`switch y := b.(type) {`)
 		for _, b := range types {
+			// int truncates on 32-bit. Keep int64 when both operands are
+			// signed and either is int64, and uint64 when both are unsigned
+			// and either is uint64. Narrower pairs and mixed signedness stay
+			// int, so plain int arithmetic is unchanged on 64-bit. Duration
+			// and float still win, matching the checker.
 			t := "int"
+			if (a == "int64" || b == "int64") && isSigned(a) && isSigned(b) {
+				t = "int64"
+			}
+			if (a == "uint64" || b == "uint64") && isUnsigned(a) && isUnsigned(b) {
+				t = "uint64"
+			}
 			if isDuration(a) || isDuration(b) {
 				t = "time.Duration"
 			}
@@ -131,6 +142,24 @@ func arrayEqualCases(xs ...[]string) string {
 
 func isFloat(t string) bool {
 	return strings.HasPrefix(t, "float")
+}
+
+func isSigned(t string) bool {
+	switch t {
+	case "int", "int8", "int16", "int32", "int64":
+		return true
+	default:
+		return false
+	}
+}
+
+func isUnsigned(t string) bool {
+	switch t {
+	case "uint", "uint8", "uint16", "uint32", "uint64":
+		return true
+	default:
+		return false
+	}
 }
 
 func isDuration(t string) bool {
@@ -323,7 +352,7 @@ func Divide(a, b interface{}) float64 {
 	panic(fmt.Sprintf("invalid operation: %T / %T", a, b))
 }
 
-func Modulo(a, b interface{}) int {
+func Modulo(a, b interface{}) interface{} {
 	switch x := a.(type) {
 	{{ cases_int_only "%" }}
 	}

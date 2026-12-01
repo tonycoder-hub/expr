@@ -11,6 +11,8 @@ import (
 
 var (
 	intType       = reflect.TypeOf(0)
+	int64Type     = reflect.TypeOf(int64(0))
+	uint64Type    = reflect.TypeOf(uint64(0))
 	floatType     = reflect.TypeOf(float64(0))
 	arrayType     = reflect.TypeOf([]any{})
 	byteSliceType = reflect.TypeOf([]byte{})
@@ -484,7 +486,38 @@ func (n *Nature) PromoteNumericNature(c *Cache, rhs Nature) Nature {
 	if n.IsFloat || rhs.IsFloat {
 		return c.FromType(floatType)
 	}
-	return c.FromType(intType)
+	// Same rule as vm/runtime/helpers: int64 arithmetic stays int64 and
+	// uint64 arithmetic stays uint64. Narrower integers, and mixed
+	// signedness, stay int so plain int operands are unchanged on 64-bit.
+	return c.FromType(integerArithType(n.Kind, rhs.Kind))
+}
+
+func integerArithType(a, b reflect.Kind) reflect.Type {
+	if signedKind(a) && signedKind(b) && (a == reflect.Int64 || b == reflect.Int64) {
+		return int64Type
+	}
+	if unsignedKind(a) && unsignedKind(b) && (a == reflect.Uint64 || b == reflect.Uint64) {
+		return uint64Type
+	}
+	return intType
+}
+
+func signedKind(k reflect.Kind) bool {
+	switch k {
+	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
+		return true
+	default:
+		return false
+	}
+}
+
+func unsignedKind(k reflect.Kind) bool {
+	switch k {
+	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
+		return true
+	default:
+		return false
+	}
 }
 
 func (n *Nature) IsTime() bool {

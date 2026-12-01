@@ -5,6 +5,7 @@ package runtime
 import (
 	"fmt"
 	"reflect"
+	"strconv"
 	"time"
 )
 
@@ -166,6 +167,9 @@ func Equal(a, b interface{}) bool {
 		case int32:
 			return int(x) == int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) == int64(y)
+			}
 			return int(x) == int(y)
 		case float32:
 			return float64(x) == float64(y)
@@ -193,6 +197,9 @@ func Equal(a, b interface{}) bool {
 		case int32:
 			return int(x) == int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) == int64(y)
+			}
 			return int(x) == int(y)
 		case float32:
 			return float64(x) == float64(y)
@@ -220,6 +227,9 @@ func Equal(a, b interface{}) bool {
 		case int32:
 			return int(x) == int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) == int64(y)
+			}
 			return int(x) == int(y)
 		case float32:
 			return float64(x) == float64(y)
@@ -247,6 +257,9 @@ func Equal(a, b interface{}) bool {
 		case int32:
 			return int(x) == int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) == int64(y)
+			}
 			return int(x) == int(y)
 		case float32:
 			return float64(x) == float64(y)
@@ -266,14 +279,29 @@ func Equal(a, b interface{}) bool {
 		case uint64:
 			return int(x) == int(y)
 		case int:
+			if strconv.IntSize == 32 {
+				return int64(x) == int64(y)
+			}
 			return int(x) == int(y)
 		case int8:
+			if strconv.IntSize == 32 {
+				return int64(x) == int64(y)
+			}
 			return int(x) == int(y)
 		case int16:
+			if strconv.IntSize == 32 {
+				return int64(x) == int64(y)
+			}
 			return int(x) == int(y)
 		case int32:
+			if strconv.IntSize == 32 {
+				return int64(x) == int64(y)
+			}
 			return int(x) == int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) == int64(y)
+			}
 			return int(x) == int(y)
 		case float32:
 			return float64(x) == float64(y)
@@ -857,6 +885,9 @@ func Less(a, b interface{}) bool {
 		case int32:
 			return int(x) < int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) < int64(y)
+			}
 			return int(x) < int(y)
 		case float32:
 			return float64(x) < float64(y)
@@ -884,6 +915,9 @@ func Less(a, b interface{}) bool {
 		case int32:
 			return int(x) < int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) < int64(y)
+			}
 			return int(x) < int(y)
 		case float32:
 			return float64(x) < float64(y)
@@ -911,6 +945,9 @@ func Less(a, b interface{}) bool {
 		case int32:
 			return int(x) < int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) < int64(y)
+			}
 			return int(x) < int(y)
 		case float32:
 			return float64(x) < float64(y)
@@ -938,6 +975,9 @@ func Less(a, b interface{}) bool {
 		case int32:
 			return int(x) < int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) < int64(y)
+			}
 			return int(x) < int(y)
 		case float32:
 			return float64(x) < float64(y)
@@ -957,14 +997,29 @@ func Less(a, b interface{}) bool {
 		case uint64:
 			return int(x) < int(y)
 		case int:
+			if strconv.IntSize == 32 {
+				return int64(x) < int64(y)
+			}
 			return int(x) < int(y)
 		case int8:
+			if strconv.IntSize == 32 {
+				return int64(x) < int64(y)
+			}
 			return int(x) < int(y)
 		case int16:
+			if strconv.IntSize == 32 {
+				return int64(x) < int64(y)
+			}
 			return int(x) < int(y)
 		case int32:
+			if strconv.IntSize == 32 {
+				return int64(x) < int64(y)
+			}
 			return int(x) < int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) < int64(y)
+			}
 			return int(x) < int(y)
 		case float32:
 			return float64(x) < float64(y)
@@ -1202,6 +1257,9 @@ func More(a, b interface{}) bool {
 		case int32:
 			return int(x) > int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) > int64(y)
+			}
 			return int(x) > int(y)
 		case float32:
 			return float64(x) > float64(y)
@@ -1229,6 +1287,9 @@ func More(a, b interface{}) bool {
 		case int32:
 			return int(x) > int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) > int64(y)
+			}
 			return int(x) > int(y)
 		case float32:
 			return float64(x) > float64(y)
@@ -1256,6 +1317,9 @@ func More(a, b interface{}) bool {
 		case int32:
 			return int(x) > int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) > int64(y)
+			}
 			return int(x) > int(y)
 		case float32:
 			return float64(x) > float64(y)
@@ -1283,6 +1347,9 @@ func More(a, b interface{}) bool {
 		case int32:
 			return int(x) > int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) > int64(y)
+			}
 			return int(x) > int(y)
 		case float32:
 			return float64(x) > float64(y)
@@ -1302,14 +1369,29 @@ func More(a, b interface{}) bool {
 		case uint64:
 			return int(x) > int(y)
 		case int:
+			if strconv.IntSize == 32 {
+				return int64(x) > int64(y)
+			}
 			return int(x) > int(y)
 		case int8:
+			if strconv.IntSize == 32 {
+				return int64(x) > int64(y)
+			}
 			return int(x) > int(y)
 		case int16:
+			if strconv.IntSize == 32 {
+				return int64(x) > int64(y)
+			}
 			return int(x) > int(y)
 		case int32:
+			if strconv.IntSize == 32 {
+				return int64(x) > int64(y)
+			}
 			return int(x) > int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) > int64(y)
+			}
 			return int(x) > int(y)
 		case float32:
 			return float64(x) > float64(y)
@@ -1547,6 +1629,9 @@ func LessOrEqual(a, b interface{}) bool {
 		case int32:
 			return int(x) <= int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) <= int64(y)
+			}
 			return int(x) <= int(y)
 		case float32:
 			return float64(x) <= float64(y)
@@ -1574,6 +1659,9 @@ func LessOrEqual(a, b interface{}) bool {
 		case int32:
 			return int(x) <= int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) <= int64(y)
+			}
 			return int(x) <= int(y)
 		case float32:
 			return float64(x) <= float64(y)
@@ -1601,6 +1689,9 @@ func LessOrEqual(a, b interface{}) bool {
 		case int32:
 			return int(x) <= int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) <= int64(y)
+			}
 			return int(x) <= int(y)
 		case float32:
 			return float64(x) <= float64(y)
@@ -1628,6 +1719,9 @@ func LessOrEqual(a, b interface{}) bool {
 		case int32:
 			return int(x) <= int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) <= int64(y)
+			}
 			return int(x) <= int(y)
 		case float32:
 			return float64(x) <= float64(y)
@@ -1647,14 +1741,29 @@ func LessOrEqual(a, b interface{}) bool {
 		case uint64:
 			return int(x) <= int(y)
 		case int:
+			if strconv.IntSize == 32 {
+				return int64(x) <= int64(y)
+			}
 			return int(x) <= int(y)
 		case int8:
+			if strconv.IntSize == 32 {
+				return int64(x) <= int64(y)
+			}
 			return int(x) <= int(y)
 		case int16:
+			if strconv.IntSize == 32 {
+				return int64(x) <= int64(y)
+			}
 			return int(x) <= int(y)
 		case int32:
+			if strconv.IntSize == 32 {
+				return int64(x) <= int64(y)
+			}
 			return int(x) <= int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) <= int64(y)
+			}
 			return int(x) <= int(y)
 		case float32:
 			return float64(x) <= float64(y)
@@ -1892,6 +2001,9 @@ func MoreOrEqual(a, b interface{}) bool {
 		case int32:
 			return int(x) >= int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) >= int64(y)
+			}
 			return int(x) >= int(y)
 		case float32:
 			return float64(x) >= float64(y)
@@ -1919,6 +2031,9 @@ func MoreOrEqual(a, b interface{}) bool {
 		case int32:
 			return int(x) >= int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) >= int64(y)
+			}
 			return int(x) >= int(y)
 		case float32:
 			return float64(x) >= float64(y)
@@ -1946,6 +2061,9 @@ func MoreOrEqual(a, b interface{}) bool {
 		case int32:
 			return int(x) >= int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) >= int64(y)
+			}
 			return int(x) >= int(y)
 		case float32:
 			return float64(x) >= float64(y)
@@ -1973,6 +2091,9 @@ func MoreOrEqual(a, b interface{}) bool {
 		case int32:
 			return int(x) >= int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) >= int64(y)
+			}
 			return int(x) >= int(y)
 		case float32:
 			return float64(x) >= float64(y)
@@ -1992,14 +2113,29 @@ func MoreOrEqual(a, b interface{}) bool {
 		case uint64:
 			return int(x) >= int(y)
 		case int:
+			if strconv.IntSize == 32 {
+				return int64(x) >= int64(y)
+			}
 			return int(x) >= int(y)
 		case int8:
+			if strconv.IntSize == 32 {
+				return int64(x) >= int64(y)
+			}
 			return int(x) >= int(y)
 		case int16:
+			if strconv.IntSize == 32 {
+				return int64(x) >= int64(y)
+			}
 			return int(x) >= int(y)
 		case int32:
+			if strconv.IntSize == 32 {
+				return int64(x) >= int64(y)
+			}
 			return int(x) >= int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) >= int64(y)
+			}
 			return int(x) >= int(y)
 		case float32:
 			return float64(x) >= float64(y)
@@ -2237,6 +2373,9 @@ func Add(a, b interface{}) interface{} {
 		case int32:
 			return int(x) + int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) + int64(y)
+			}
 			return int(x) + int(y)
 		case float32:
 			return float64(x) + float64(y)
@@ -2264,6 +2403,9 @@ func Add(a, b interface{}) interface{} {
 		case int32:
 			return int(x) + int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) + int64(y)
+			}
 			return int(x) + int(y)
 		case float32:
 			return float64(x) + float64(y)
@@ -2291,6 +2433,9 @@ func Add(a, b interface{}) interface{} {
 		case int32:
 			return int(x) + int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) + int64(y)
+			}
 			return int(x) + int(y)
 		case float32:
 			return float64(x) + float64(y)
@@ -2318,6 +2463,9 @@ func Add(a, b interface{}) interface{} {
 		case int32:
 			return int(x) + int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) + int64(y)
+			}
 			return int(x) + int(y)
 		case float32:
 			return float64(x) + float64(y)
@@ -2337,14 +2485,29 @@ func Add(a, b interface{}) interface{} {
 		case uint64:
 			return int(x) + int(y)
 		case int:
+			if strconv.IntSize == 32 {
+				return int64(x) + int64(y)
+			}
 			return int(x) + int(y)
 		case int8:
+			if strconv.IntSize == 32 {
+				return int64(x) + int64(y)
+			}
 			return int(x) + int(y)
 		case int16:
+			if strconv.IntSize == 32 {
+				return int64(x) + int64(y)
+			}
 			return int(x) + int(y)
 		case int32:
+			if strconv.IntSize == 32 {
+				return int64(x) + int64(y)
+			}
 			return int(x) + int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) + int64(y)
+			}
 			return int(x) + int(y)
 		case float32:
 			return float64(x) + float64(y)
@@ -2584,6 +2747,9 @@ func Subtract(a, b interface{}) interface{} {
 		case int32:
 			return int(x) - int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) - int64(y)
+			}
 			return int(x) - int(y)
 		case float32:
 			return float64(x) - float64(y)
@@ -2611,6 +2777,9 @@ func Subtract(a, b interface{}) interface{} {
 		case int32:
 			return int(x) - int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) - int64(y)
+			}
 			return int(x) - int(y)
 		case float32:
 			return float64(x) - float64(y)
@@ -2638,6 +2807,9 @@ func Subtract(a, b interface{}) interface{} {
 		case int32:
 			return int(x) - int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) - int64(y)
+			}
 			return int(x) - int(y)
 		case float32:
 			return float64(x) - float64(y)
@@ -2665,6 +2837,9 @@ func Subtract(a, b interface{}) interface{} {
 		case int32:
 			return int(x) - int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) - int64(y)
+			}
 			return int(x) - int(y)
 		case float32:
 			return float64(x) - float64(y)
@@ -2684,14 +2859,29 @@ func Subtract(a, b interface{}) interface{} {
 		case uint64:
 			return int(x) - int(y)
 		case int:
+			if strconv.IntSize == 32 {
+				return int64(x) - int64(y)
+			}
 			return int(x) - int(y)
 		case int8:
+			if strconv.IntSize == 32 {
+				return int64(x) - int64(y)
+			}
 			return int(x) - int(y)
 		case int16:
+			if strconv.IntSize == 32 {
+				return int64(x) - int64(y)
+			}
 			return int(x) - int(y)
 		case int32:
+			if strconv.IntSize == 32 {
+				return int64(x) - int64(y)
+			}
 			return int(x) - int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) - int64(y)
+			}
 			return int(x) - int(y)
 		case float32:
 			return float64(x) - float64(y)
@@ -2936,6 +3126,9 @@ func Multiply(a, b interface{}) interface{} {
 		case int32:
 			return int(x) * int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) * int64(y)
+			}
 			return int(x) * int(y)
 		case float32:
 			return float64(x) * float64(y)
@@ -2965,6 +3158,9 @@ func Multiply(a, b interface{}) interface{} {
 		case int32:
 			return int(x) * int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) * int64(y)
+			}
 			return int(x) * int(y)
 		case float32:
 			return float64(x) * float64(y)
@@ -2994,6 +3190,9 @@ func Multiply(a, b interface{}) interface{} {
 		case int32:
 			return int(x) * int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) * int64(y)
+			}
 			return int(x) * int(y)
 		case float32:
 			return float64(x) * float64(y)
@@ -3023,6 +3222,9 @@ func Multiply(a, b interface{}) interface{} {
 		case int32:
 			return int(x) * int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) * int64(y)
+			}
 			return int(x) * int(y)
 		case float32:
 			return float64(x) * float64(y)
@@ -3044,14 +3246,29 @@ func Multiply(a, b interface{}) interface{} {
 		case uint64:
 			return int(x) * int(y)
 		case int:
+			if strconv.IntSize == 32 {
+				return int64(x) * int64(y)
+			}
 			return int(x) * int(y)
 		case int8:
+			if strconv.IntSize == 32 {
+				return int64(x) * int64(y)
+			}
 			return int(x) * int(y)
 		case int16:
+			if strconv.IntSize == 32 {
+				return int64(x) * int64(y)
+			}
 			return int(x) * int(y)
 		case int32:
+			if strconv.IntSize == 32 {
+				return int64(x) * int64(y)
+			}
 			return int(x) * int(y)
 		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) * int64(y)
+			}
 			return int(x) * int(y)
 		case float32:
 			return float64(x) * float64(y)
@@ -3711,6 +3928,271 @@ func Modulo(a, b interface{}) int {
 		case int32:
 			return int(x) % int(y)
 		case int64:
+			return int(x) % int(y)
+		}
+	}
+	panic(fmt.Sprintf("invalid operation: %T %% %T", a, b))
+}
+
+// ModuloWide is the 32-bit path. Modulo keeps its int result so existing
+// callers are unchanged on amd64; the VM calls this only when int is 32 bits.
+func ModuloWide(a, b interface{}) interface{} {
+	switch x := a.(type) {
+	case uint:
+		switch y := b.(type) {
+		case uint:
+			return int(x) % int(y)
+		case uint8:
+			return int(x) % int(y)
+		case uint16:
+			return int(x) % int(y)
+		case uint32:
+			return int(x) % int(y)
+		case uint64:
+			return int(x) % int(y)
+		case int:
+			return int(x) % int(y)
+		case int8:
+			return int(x) % int(y)
+		case int16:
+			return int(x) % int(y)
+		case int32:
+			return int(x) % int(y)
+		case int64:
+			return int(x) % int(y)
+		}
+	case uint8:
+		switch y := b.(type) {
+		case uint:
+			return int(x) % int(y)
+		case uint8:
+			return int(x) % int(y)
+		case uint16:
+			return int(x) % int(y)
+		case uint32:
+			return int(x) % int(y)
+		case uint64:
+			return int(x) % int(y)
+		case int:
+			return int(x) % int(y)
+		case int8:
+			return int(x) % int(y)
+		case int16:
+			return int(x) % int(y)
+		case int32:
+			return int(x) % int(y)
+		case int64:
+			return int(x) % int(y)
+		}
+	case uint16:
+		switch y := b.(type) {
+		case uint:
+			return int(x) % int(y)
+		case uint8:
+			return int(x) % int(y)
+		case uint16:
+			return int(x) % int(y)
+		case uint32:
+			return int(x) % int(y)
+		case uint64:
+			return int(x) % int(y)
+		case int:
+			return int(x) % int(y)
+		case int8:
+			return int(x) % int(y)
+		case int16:
+			return int(x) % int(y)
+		case int32:
+			return int(x) % int(y)
+		case int64:
+			return int(x) % int(y)
+		}
+	case uint32:
+		switch y := b.(type) {
+		case uint:
+			return int(x) % int(y)
+		case uint8:
+			return int(x) % int(y)
+		case uint16:
+			return int(x) % int(y)
+		case uint32:
+			return int(x) % int(y)
+		case uint64:
+			return int(x) % int(y)
+		case int:
+			return int(x) % int(y)
+		case int8:
+			return int(x) % int(y)
+		case int16:
+			return int(x) % int(y)
+		case int32:
+			return int(x) % int(y)
+		case int64:
+			return int(x) % int(y)
+		}
+	case uint64:
+		switch y := b.(type) {
+		case uint:
+			return int(x) % int(y)
+		case uint8:
+			return int(x) % int(y)
+		case uint16:
+			return int(x) % int(y)
+		case uint32:
+			return int(x) % int(y)
+		case uint64:
+			return int(x) % int(y)
+		case int:
+			return int(x) % int(y)
+		case int8:
+			return int(x) % int(y)
+		case int16:
+			return int(x) % int(y)
+		case int32:
+			return int(x) % int(y)
+		case int64:
+			return int(x) % int(y)
+		}
+	case int:
+		switch y := b.(type) {
+		case uint:
+			return int(x) % int(y)
+		case uint8:
+			return int(x) % int(y)
+		case uint16:
+			return int(x) % int(y)
+		case uint32:
+			return int(x) % int(y)
+		case uint64:
+			return int(x) % int(y)
+		case int:
+			return int(x) % int(y)
+		case int8:
+			return int(x) % int(y)
+		case int16:
+			return int(x) % int(y)
+		case int32:
+			return int(x) % int(y)
+		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) % int64(y)
+			}
+			return int(x) % int(y)
+		}
+	case int8:
+		switch y := b.(type) {
+		case uint:
+			return int(x) % int(y)
+		case uint8:
+			return int(x) % int(y)
+		case uint16:
+			return int(x) % int(y)
+		case uint32:
+			return int(x) % int(y)
+		case uint64:
+			return int(x) % int(y)
+		case int:
+			return int(x) % int(y)
+		case int8:
+			return int(x) % int(y)
+		case int16:
+			return int(x) % int(y)
+		case int32:
+			return int(x) % int(y)
+		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) % int64(y)
+			}
+			return int(x) % int(y)
+		}
+	case int16:
+		switch y := b.(type) {
+		case uint:
+			return int(x) % int(y)
+		case uint8:
+			return int(x) % int(y)
+		case uint16:
+			return int(x) % int(y)
+		case uint32:
+			return int(x) % int(y)
+		case uint64:
+			return int(x) % int(y)
+		case int:
+			return int(x) % int(y)
+		case int8:
+			return int(x) % int(y)
+		case int16:
+			return int(x) % int(y)
+		case int32:
+			return int(x) % int(y)
+		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) % int64(y)
+			}
+			return int(x) % int(y)
+		}
+	case int32:
+		switch y := b.(type) {
+		case uint:
+			return int(x) % int(y)
+		case uint8:
+			return int(x) % int(y)
+		case uint16:
+			return int(x) % int(y)
+		case uint32:
+			return int(x) % int(y)
+		case uint64:
+			return int(x) % int(y)
+		case int:
+			return int(x) % int(y)
+		case int8:
+			return int(x) % int(y)
+		case int16:
+			return int(x) % int(y)
+		case int32:
+			return int(x) % int(y)
+		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) % int64(y)
+			}
+			return int(x) % int(y)
+		}
+	case int64:
+		switch y := b.(type) {
+		case uint:
+			return int(x) % int(y)
+		case uint8:
+			return int(x) % int(y)
+		case uint16:
+			return int(x) % int(y)
+		case uint32:
+			return int(x) % int(y)
+		case uint64:
+			return int(x) % int(y)
+		case int:
+			if strconv.IntSize == 32 {
+				return int64(x) % int64(y)
+			}
+			return int(x) % int(y)
+		case int8:
+			if strconv.IntSize == 32 {
+				return int64(x) % int64(y)
+			}
+			return int(x) % int(y)
+		case int16:
+			if strconv.IntSize == 32 {
+				return int64(x) % int64(y)
+			}
+			return int(x) % int(y)
+		case int32:
+			if strconv.IntSize == 32 {
+				return int64(x) % int64(y)
+			}
+			return int(x) % int(y)
+		case int64:
+			if strconv.IntSize == 32 {
+				return int64(x) % int64(y)
+			}
 			return int(x) % int(y)
 		}
 	}

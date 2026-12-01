@@ -14,10 +14,13 @@ func main() {
 	err := template.Must(
 		template.New("helpers").
 			Funcs(template.FuncMap{
-				"cases":          func(op string) string { return cases(op, uints, ints, floats) },
-				"cases_int_only": func(op string) string { return cases(op, uints, ints) },
+				"cases":          func(op string) string { return cases(op, true, uints, ints, floats) },
+				"cases_int_only": func(op string) string { return cases(op, false, uints, ints) },
+				"cases_int_only_wide": func(op string) string {
+					return cases(op, true, uints, ints)
+				},
 				"cases_with_duration": func(op string) string {
-					return cases(op, uints, ints, floats, []string{"time.Duration"})
+					return cases(op, true, uints, ints, floats, []string{"time.Duration"})
 				},
 				"array_equal_cases": func() string { return arrayEqualCases([]string{"string"}, uints, ints, floats) },
 			}).
@@ -55,7 +58,7 @@ var floats = []string{
 	"float64",
 }
 
-func cases(op string, xs ...[]string) string {
+func cases(op string, widen bool, xs ...[]string) string {
 	var types []string
 	for _, x := range xs {
 		types = append(types, x...)
@@ -81,6 +84,13 @@ func cases(op string, xs ...[]string) string {
 			echo(`case %v:`, b)
 			if op == "/" {
 				echo(`return float64(x) / float64(y)`)
+			} else if widen && widenInt64(a, b) {
+				// strconv.IntSize is a constant, so on amd64 the int64 arm
+				// compiles out and the result stays int.
+				echo(`if strconv.IntSize == 32 {`)
+				echo(`return int64(x) %s int64(y)`, op)
+				echo(`}`)
+				echo(`return int(x) %s int(y)`, op)
 			} else {
 				echo(`return %v(x) %v %v(y)`, t, op, t)
 			}
@@ -133,6 +143,28 @@ func isFloat(t string) bool {
 	return strings.HasPrefix(t, "float")
 }
 
+func isSigned(t string) bool {
+	switch t {
+	case "int", "int8", "int16", "int32", "int64":
+		return true
+	default:
+		return false
+	}
+}
+
+// widenInt64 reports signed pairs that include an int64. uint64 stays on the
+// int path: mixed signedness has no wider type, and unsigned-only arithmetic
+// is left unchanged.
+func widenInt64(a, b string) bool {
+	if isFloat(a) || isFloat(b) || isDuration(a) || isDuration(b) {
+		return false
+	}
+	if !isSigned(a) || !isSigned(b) {
+		return false
+	}
+	return a == "int64" || b == "int64"
+}
+
 func isDuration(t string) bool {
 	return t == "time.Duration"
 }
@@ -144,6 +176,7 @@ package runtime
 import (
 	"fmt"
 	"reflect"
+	"strconv"
 	"time"
 )
 
@@ -326,6 +359,15 @@ func Divide(a, b interface{}) float64 {
 func Modulo(a, b interface{}) int {
 	switch x := a.(type) {
 	{{ cases_int_only "%" }}
+	}
+	panic(fmt.Sprintf("invalid operation: %T %% %T", a, b))
+}
+
+// ModuloWide is the 32-bit path. Modulo keeps its int result so existing
+// callers are unchanged on amd64; the VM calls this only when int is 32 bits.
+func ModuloWide(a, b interface{}) interface{} {
+	switch x := a.(type) {
+	{{ cases_int_only_wide "%" }}
 	}
 	panic(fmt.Sprintf("invalid operation: %T %% %T", a, b))
 }

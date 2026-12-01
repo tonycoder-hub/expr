@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"reflect"
 	"regexp"
+	"strconv"
 	"time"
 
 	"github.com/expr-lang/expr/ast"
@@ -454,9 +455,14 @@ func (v *Checker) binaryNode(node *ast.BinaryNode) Nature {
 
 	case "%":
 		if l.IsInteger && r.IsInteger {
-			return v.config.NtCache.FromType(intType)
+			return l.PromoteNumericNature(&v.config.NtCache, r)
 		}
 		if l.MaybeCompatible(&v.config.NtCache, r, IntegerCheck) {
+			// One operand is any. On 32-bit the runtime value may be int64,
+			// so claiming int would make `==` emit OpEqualInt and panic.
+			if strconv.IntSize == 32 {
+				return Nature{}
+			}
 			return v.config.NtCache.FromType(intType)
 		}
 
@@ -1200,6 +1206,17 @@ func (v *Checker) checkArguments(
 
 		if in.IsInteger && argNature.IsInteger && argNature.Kind != in.Kind {
 			traverseAndReplaceIntegerNodesWithIntegerNodes(&arguments[i], in)
+			// On 32-bit, int64 arithmetic is not an int. A typed call would
+			// panic on the assert. Reject it the same way as other mismatches.
+			// amd64 still takes the historical path: the sum is an int.
+			if strconv.IntSize == 32 {
+				if got := arguments[i].Type(); got != nil && in.Type != nil && got.Kind() == reflect.Int64 && !got.AssignableTo(in.Type) {
+					return Nature{}, &file.Error{
+						Location: arguments[i].Location(),
+						Message:  fmt.Sprintf("cannot use %s as argument (type %s) to call %v ", got, in.String(), name),
+					}
+				}
+			}
 			continue
 		}
 

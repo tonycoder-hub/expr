@@ -100,23 +100,28 @@ func containsEqual(values []any, value any) bool {
 }
 
 // uniqIndex finds values equal under runtime.Equal without a linear scan for
-// strings and numbers. Strings only equal strings. Integers equal integers
-// via int(x) and floats via float64(x), so integers are also keyed as
-// float64 for float lookups. Everything else falls back to a scan.
+// strings and numbers. Strings only equal strings. Signed integers equal each
+// other as int64 (identical to int equality when int is 64 bits). Unsigned
+// integers, and mixed signedness, still compare as int. Integers are also
+// keyed as float64 so they match floats. Everything else falls back to a scan.
 type uniqIndex struct {
-	strings   map[string]struct{}
-	ints      map[int]struct{}
-	intFloats map[float64]struct{}
-	floats    map[float64]struct{}
-	other     []any
+	strings     map[string]struct{}
+	signed      map[int64]struct{}
+	signedAsInt map[int]struct{}
+	unsigned    map[int]struct{}
+	intFloats   map[float64]struct{}
+	floats      map[float64]struct{}
+	other       []any
 }
 
 func newUniqIndex(values []any) *uniqIndex {
 	u := &uniqIndex{
-		strings:   map[string]struct{}{},
-		ints:      map[int]struct{}{},
-		intFloats: map[float64]struct{}{},
-		floats:    map[float64]struct{}{},
+		strings:     map[string]struct{}{},
+		signed:      map[int64]struct{}{},
+		signedAsInt: map[int]struct{}{},
+		unsigned:    map[int]struct{}{},
+		intFloats:   map[float64]struct{}{},
+		floats:      map[float64]struct{}{},
 	}
 	for _, v := range values {
 		u.add(v)
@@ -129,11 +134,23 @@ func (u *uniqIndex) has(value any) bool {
 		_, found := u.strings[s]
 		return found
 	}
-	if i, f, ok := intKeys(value); ok {
-		_, found := u.ints[i]
-		if !found {
-			_, found = u.floats[f]
+	if k, ok := numberKey(value); ok {
+		if k.signed {
+			if _, found := u.signed[k.s]; found {
+				return true
+			}
+			if _, found := u.unsigned[k.trunc]; found {
+				return true
+			}
+		} else {
+			if _, found := u.unsigned[k.trunc]; found {
+				return true
+			}
+			if _, found := u.signedAsInt[k.trunc]; found {
+				return true
+			}
 		}
+		_, found := u.floats[k.float]
 		return found
 	}
 	if f, ok := floatKey(value); ok {
@@ -149,41 +166,57 @@ func (u *uniqIndex) has(value any) bool {
 func (u *uniqIndex) add(value any) {
 	if s, ok := value.(string); ok {
 		u.strings[s] = struct{}{}
-	} else if i, f, ok := intKeys(value); ok {
-		u.ints[i] = struct{}{}
-		u.intFloats[f] = struct{}{}
-	} else if f, ok := floatKey(value); ok {
-		u.floats[f] = struct{}{}
-	} else {
-		u.other = append(u.other, value)
+		return
 	}
+	if k, ok := numberKey(value); ok {
+		u.intFloats[k.float] = struct{}{}
+		if k.signed {
+			u.signed[k.s] = struct{}{}
+			u.signedAsInt[k.trunc] = struct{}{}
+			return
+		}
+		u.unsigned[k.trunc] = struct{}{}
+		return
+	}
+	if f, ok := floatKey(value); ok {
+		u.floats[f] = struct{}{}
+		return
+	}
+	u.other = append(u.other, value)
 }
 
-// intKeys mirrors the conversions runtime.Equal applies to integers.
-func intKeys(value any) (int, float64, bool) {
+// integerKey mirrors runtime.Equal for integers.
+type integerKey struct {
+	signed bool
+	s      int64
+	trunc  int
+	float  float64
+}
+
+func numberKey(value any) (integerKey, bool) {
 	switch x := value.(type) {
 	case int:
-		return int(x), float64(x), true
+		return integerKey{signed: true, s: int64(x), trunc: x, float: float64(x)}, true
 	case int8:
-		return int(x), float64(x), true
+		return integerKey{signed: true, s: int64(x), trunc: int(x), float: float64(x)}, true
 	case int16:
-		return int(x), float64(x), true
+		return integerKey{signed: true, s: int64(x), trunc: int(x), float: float64(x)}, true
 	case int32:
-		return int(x), float64(x), true
+		return integerKey{signed: true, s: int64(x), trunc: int(x), float: float64(x)}, true
 	case int64:
-		return int(x), float64(x), true
+		return integerKey{signed: true, s: x, trunc: int(x), float: float64(x)}, true
 	case uint:
-		return int(x), float64(x), true
+		return integerKey{trunc: int(x), float: float64(x)}, true
 	case uint8:
-		return int(x), float64(x), true
+		return integerKey{trunc: int(x), float: float64(x)}, true
 	case uint16:
-		return int(x), float64(x), true
+		return integerKey{trunc: int(x), float: float64(x)}, true
 	case uint32:
-		return int(x), float64(x), true
+		return integerKey{trunc: int(x), float: float64(x)}, true
 	case uint64:
-		return int(x), float64(x), true
+		return integerKey{trunc: int(x), float: float64(x)}, true
 	}
-	return 0, 0, false
+	return integerKey{}, false
 }
 
 func floatKey(value any) (float64, bool) {
